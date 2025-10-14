@@ -1,0 +1,54 @@
+---
+apiVersion: lib.projectsveltos.io/v1beta1
+kind: EventTrigger
+metadata:
+  name: first
+  namespace: projectsveltos
+spec:
+  sourceClusterSelector:
+    matchLabels:
+      cluster: mgmt
+  eventSourceName: first
+  oneForEvent: true
+  syncMode: ContinuousWithDriftDetection
+  cloudEventAction: Create
+  policyRefs:
+  - name: basic-cm
+    namespace: projectsveltos
+    kind: ConfigMap
+---
+apiVersion: lib.projectsveltos.io/v1beta1
+kind: EventTrigger
+metadata:
+  name: second
+  namespace: projectsveltos
+spec:
+  sourceClusterSelector:
+    matchLabels:
+      cluster: mgmt
+  eventSourceName: second
+  oneForEvent: true
+  syncMode: ContinuousWithDriftDetection
+  cloudEventAction: Create
+  policyRefs:
+    - name: basic-cm
+      namespace: projectsveltos
+      kind: ConfigMap
+---
+apiVersion: lib.projectsveltos.io/v1beta1
+kind: EventTrigger
+metadata:
+  name: extra
+  namespace: projectsveltos
+spec:
+  sourceClusterSelector:
+    matchLabels:
+      cluster: mgmt
+  eventSourceName: second
+  oneForEvent: true
+  syncMode: ContinuousWithDriftDetection
+  cloudEventAction: Create
+  policyRefs:
+    - name: extra-cm
+      namespace: projectsveltos
+      kind: ConfigMap

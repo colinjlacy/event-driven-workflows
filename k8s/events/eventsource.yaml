@@ -1,0 +1,22 @@
+---
+apiVersion: lib.projectsveltos.io/v1beta1
+kind: EventSource
+metadata:
+  name: first
+  namespace: projectsveltos
+spec:
+  collectResources: true
+  messagingMatchCriteria:
+  - subject: "first"
+    cloudEventSource: "knapscen.disco"
+---
+apiVersion: lib.projectsveltos.io/v1beta1
+kind: EventSource
+metadata:
+  name: second
+  namespace: projectsveltos
+spec:
+  collectResources: true
+  messagingMatchCriteria:
+    - subject: "second"
+      cloudEventSource: "knapscen.disco"

@@ -1,0 +1,31 @@
+# Outline
+- we're the software team building for Knapscen, a Disco services platform for corporate customers
+- customer onboarding has been manual, so we need to automate that
+    - not a lot of money in disco (yet)
+    - long periods of down time between registering customers
+    - scale to zero event-driven workflows
+        - only use compute when an event tells us we need to
+    - grow organically as new steps are identified
+    - embed logic into our workflows
+- how are we going to do it?
+    - workflow orchestration!
+        - Sveltos
+            - manage K8s resources based on labels and profiles
+            - event framework, can deploy resources in K8s based on event sources and event triggers
+            - requires some structure to the events that it receives
+        - NATS
+            - one of the event sources that Sveltos can work with
+            - distributed communications system that, among other things, can act as a message bus
+        - CloudEvents
+            - the structured format that Sveltos expects when receiving data from NATS
+            - message-specific metadata that wraps a data payload
+- workflow overview
+    - logic in our workflows?
+        - loops create multiple resources
+        - conditional job creation based on CloudEvent data
+- DEMO!!!
+- new requirements?
+    - organic growth - new steps come online
+        - order swag
+    - FedRAMP
+        - crossing the streams between data plane and control plane

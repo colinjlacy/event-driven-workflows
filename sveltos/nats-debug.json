@@ -1,0 +1,24 @@
+{
+  "jetstream":
+  {
+    "configuration":
+    {
+      "url": "nats:nats.nats.svc.cluster.local:4222",
+      "streams": [
+        {
+          "name": "DEBUG",
+          "subjects": [
+            "first",
+            "second"
+          ]
+        }
+      ],
+      "authorization": {
+        "user": {
+          "user": "sveltos",
+          "password": "projectsveltos"
+        }
+      }
+    }
+  }
+}

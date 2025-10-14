@@ -1,0 +1,29 @@
+{
+  "jetstream":
+  {
+    "configuration":
+    {
+      "url": "nats://10.89.0.9:4222",
+      "streams": [
+        {
+          "name": "customer-onboarding",
+          "subjects": [
+            "customer-saved",
+            "customer-registered",
+            "user-saved",
+            "welcome-email-sent",
+            "marketing-notified",
+            "swag-ordered",
+            "touchpoints-created"
+          ]
+        }
+      ],
+      "authorization": {
+        "user": {
+          "user": "sveltos",
+          "password": "projectsveltos"
+        }
+      }
+    }
+  }
+}
